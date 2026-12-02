@@ -15,13 +15,20 @@ const Feed = () => {
       const res = await axios.get(BASE_URL + "/feed", { withCredentials: true });
       dispatch(addFeed(res?.data?.data));
     } catch (err) {
-      //TODO
+      console.log(err);
     }
   };
 
   useEffect(() => {
     getFeed();
   }, []);
+
+  if (!feed) return;
+
+  if (feed.length <= 0)
+    return (
+      <h1 className=" flex justify-center m-52 text-3xl">No new users found!!</h1>
+    );
 
   return (
     feed && (<div className="flex justify-center my-10">
